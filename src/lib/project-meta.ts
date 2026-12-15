@@ -61,6 +61,8 @@ export function getProjectMeta(project: Project): ProjectMeta {
 
   let category = 'Web Application';
   if (isQA) category = 'Quality Assurance';
+  else if (project.id === 'ocean-space-scm') category = 'Customer Portal';
+  else if (project.id === 'wms') category = 'Warehouse & Logistics';
   else if (title.includes('mizuki')) category = 'Hotel Reservation';
   else if (title.includes('simtah')) category = 'GIS & Gov Platform';
   else if (title.includes('distro')) category = 'Mobile E‑Commerce';

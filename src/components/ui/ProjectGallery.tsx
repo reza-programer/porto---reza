@@ -1,78 +1,106 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Reveal } from '@/components/ui/Reveal';
-import { ScreenshotLightbox } from '@/components/ui/ScreenshotLightbox';
+import Image from 'next/image';
+import { useState, type ReactNode } from 'react';
+import { FiGrid, FiMaximize2 } from 'react-icons/fi';
+import type { ProjectScreen } from '@/lib/project-screens';
+import type { Project } from '@/types';
+import { GalleryControls, stepScreen, useScreenSwipe } from './GalleryControls';
+import { ScreenshotLightbox } from './ScreenshotLightbox';
+import styles from './ProjectGallery.module.css';
 
-/** The cover on a dark board; opens every screen. */
-export function CoverPlate({ images, title }: { images: string[]; title: string }) {
-  const [open, setOpen] = useState(false);
-  if (!images.length) return null;
+interface GalleryProps {
+  screens: ProjectScreen[];
+  phonePreview?: Project['phonePreview'];
+  title: string;
+  children: ReactNode;
+  summary: ReactNode;
+  links: ReactNode;
+}
+
+function Mockup({ screen, phones, preview }: {
+  screen: ProjectScreen;
+  phones: ProjectScreen[];
+  preview?: Project['phonePreview'];
+}) {
+  if (!screen.mobile && !preview) {
+    return (
+      <span className={styles.browser}>
+        <span className={styles.chrome}><i /><i /><i /></span>
+        <Image src={screen.src} alt="" width={1440} height={800} loading="eager"
+          sizes="(max-width: 900px) 82vw, (max-width: 1550px) 46vw, 700px" draggable={false} />
+      </span>
+    );
+  }
+
+  const slides = preview ?? phoneSlides(screen, phones);
 
   return (
-    <>
-      <Reveal y={30}>
-        <button
-          onClick={() => setOpen(true)}
-          className="group relative block w-full cursor-zoom-in bg-[#161616] px-[6%] pt-[5%] text-left"
-          aria-label={`Open ${images.length} screens`}
-        >
-          <img
-            src={images[0]}
-            alt={title}
-            className="mx-auto block h-auto w-full max-w-[1100px] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5"
-          />
-          {images.length > 1 && (
-            <span className="absolute bottom-5 right-5 flex items-center gap-3 rounded-full bg-lime py-2 pl-4 pr-2 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-ink">
-              All {images.length} screens
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-lime transition-transform duration-500 group-hover:rotate-45">
-                ↗
-              </span>
-            </span>
-          )}
-        </button>
-      </Reveal>
-      <ScreenshotLightbox isOpen={open} images={images} initialIndex={0} title={title} onClose={() => setOpen(false)} />
-    </>
+    <span className={styles.phones}>
+      {slides.map(src => (
+        <span key={src} className={styles.phone}>
+          <Image src={src} alt="" width={780} height={1688} sizes="(max-width: 900px) 24vw, 195px"
+            loading="eager" draggable={false} />
+        </span>
+      ))}
+    </span>
   );
 }
 
-/** Every screen in columns at its own shape (phones tall, dashboards wide). */
-export function ScreensGrid({ images, title }: { images: string[]; title: string }) {
-  const [index, setIndex] = useState<number | null>(null);
-  if (images.length <= 1) return null;
+function phoneSlides(screen: ProjectScreen, phones: ProjectScreen[]) {
+  if (phones.length < 3) return [screen.src];
+  const position = phones.indexOf(screen);
+  // Feature the product and catalogue on either side of the first phone.
+  if (position === 0 && phones.length >= 4) return [phones[3].src, screen.src, phones[2].src];
+  return [-1, 0, 1].map(offset => phones[(position + offset + phones.length) % phones.length].src);
+}
+
+export function ProjectGallery({ screens, title, children, summary, links, phonePreview }: GalleryProps) {
+  const [current, setCurrent] = useState(0);
+  const [dialog, setDialog] = useState<'grid' | 'image' | null>(null);
+  const screen = screens[current];
+  const controls = { screens, current, onSelect: setCurrent };
+  const swipe = useScreenSwipe(controls);
+  const phones = screens.filter(item => item.mobile);
 
   return (
-    <>
-      <div className="columns-2 gap-4 lg:columns-3">
-        {images.map((src, i) => (
-          <button
-            key={src}
-            onClick={() => setIndex(i)}
-            className="group mb-4 block w-full cursor-zoom-in break-inside-avoid text-left sm:mb-6"
-          >
-            <div className="overflow-hidden bg-sheet-2">
-              <img
-                src={src}
-                alt={`${title} — screen ${i + 1}`}
-                loading="lazy"
-                className="block h-auto w-full transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-              />
-            </div>
-            <div className="mt-2 text-[0.75rem] text-ink/50 transition-colors group-hover:text-ink">
-              {String(i + 1).padStart(2, '0')}
-            </div>
-          </button>
-        ))}
+    <div className={styles.hero}>
+      <header className={styles.heading}>{children}</header>
+      <div className={styles.details}>
+        {summary}
+        <div className={styles.actions}>
+          {screen && (
+            <button type="button" aria-haspopup="dialog" onClick={() => setDialog(screens.length > 1 ? 'grid' : 'image')}>
+              {screens.length > 1 ? (
+                <><FiGrid /> All screens <span>{screens.length}</span></>
+              ) : <><FiMaximize2 /> View image</>}
+            </button>
+          )}
+          {links}
+        </div>
       </div>
 
-      <ScreenshotLightbox
-        isOpen={index !== null}
-        images={images}
-        initialIndex={index ?? 0}
-        title={title}
-        onClose={() => setIndex(null)}
-      />
-    </>
+      {screen && (
+        <section className={styles.gallery} aria-label={`${title} preview`}
+          onKeyDown={event => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            stepScreen(controls, event.key === 'ArrowLeft' ? -1 : 1);
+          }}>
+          <button type="button" className={styles.stage} onClick={() => setDialog('image')}
+            aria-label={`Enlarge ${screen.label}`} aria-haspopup="dialog" {...swipe}>
+            <span className={styles.expand}><FiMaximize2 /></span>
+            <span className={styles.slide} key={screen.src}>
+              <Mockup screen={screen} phones={phones} preview={current === 0 ? phonePreview : undefined} />
+            </span>
+          </button>
+          <GalleryControls {...controls} />
+        </section>
+      )}
+
+      {dialog && screen && (
+        <ScreenshotLightbox {...controls} title={title} initialMode={dialog} onClose={() => setDialog(null)} />
+      )}
+    </div>
   );
 }

@@ -1,132 +1,97 @@
 'use client';
 
-import React, { useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiX, FiArrowLeft, FiArrowRight } from 'react-icons/fi';
+import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
+import { FiGrid, FiX, FiZoomIn, FiZoomOut } from 'react-icons/fi';
+import { GalleryControls, stepScreen, useScreenSwipe, type Controls } from './GalleryControls';
+import styles from './ProjectGallery.module.css';
 
-interface ScreenshotLightboxProps {
-  images: string[];
-  initialIndex?: number;
-  isOpen: boolean;
+type LightboxProps = Controls & {
+  title: string;
+  initialMode: 'grid' | 'image';
   onClose: () => void;
-  title?: string;
-}
+};
 
-type LightboxPanelProps = Omit<ScreenshotLightboxProps, 'isOpen'>;
-
-/**
- * Mounted only while open, so the index starts from initialIndex every time
- * without having to reset state in an effect.
- */
-const LightboxPanel: React.FC<LightboxPanelProps> = ({ images, initialIndex = 0, onClose, title }) => {
-  const [currentIndex, setCurrentIndex] = React.useState(initialIndex);
+export function ScreenshotLightbox(props: LightboxProps) {
+  const { screens, title, current, onSelect, onClose } = props;
+  const [mode, setMode] = useState(props.initialMode);
+  const [zoomed, setZoomed] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const screen = screens[current];
+  const controls = {
+    screens,
+    current,
+    onSelect(index: number) {
+      setZoomed(false);
+      setMode('image');
+      onSelect(index);
+    },
+  };
+  const swipe = useScreenSwipe(controls);
 
   useEffect(() => {
+    const panel = dialog.current!;
+    const previous = document.body.style.overflow;
+    panel.showModal();
     document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = '';
+      panel.close();
+      document.body.style.overflow = previous;
     };
   }, []);
 
-  const handlePrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  }, [images.length]);
-
-  const handleNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-  }, [images.length]);
-
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-      else if (e.key === 'ArrowLeft') handlePrev();
-      else if (e.key === 'ArrowRight') handleNext();
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose, handlePrev, handleNext]);
+    // Switching between the grid and viewer can remove the focused button.
+    if (!dialog.current?.contains(document.activeElement)) closeButton.current?.focus();
+  }, [mode]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[70] flex flex-col bg-ink text-sheet"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={title ? `${title} screenshots` : 'Screenshots'}
-    >
-      {/* Top bar */}
-      <div className="wrap label flex h-16 shrink-0 items-center justify-between gap-4" onClick={(e) => e.stopPropagation()}>
-        <div className="flex min-w-0 items-center gap-4">
-          {images.length > 1 && (
-            <span className="shrink-0 tabular-nums text-lime">
-              Fig. {String(currentIndex + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
-            </span>
-          )}
-          {title && <span className="truncate text-sheet/60">{title}</span>}
-        </div>
-        <button onClick={onClose} className="-mr-2 flex shrink-0 cursor-pointer items-center gap-2 p-2" title="Close (Esc)">
-          Close <FiX className="h-4 w-4" />
-        </button>
-      </div>
-
-      {/* Image */}
-      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20" onClick={(e) => e.stopPropagation()}>
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={images[currentIndex]}
-            src={images[currentIndex]}
-            alt={`${title || 'Screenshot'} - ${currentIndex + 1}`}
-            initial={{ opacity: 0, scale: 0.985 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="max-h-full max-w-full object-contain"
-          />
-        </AnimatePresence>
-
-        {images.length > 1 && (
+    <dialog ref={dialog} className={styles.dialog} aria-label={`${title} gallery`} onCancel={onClose}
+      onClick={event => { if (event.target === event.currentTarget) onClose(); }}
+      onKeyDown={event => {
+        if (mode === 'grid' || zoomed) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          stepScreen(controls, event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      }}>
+      <div className={styles.dialogTop}>
+        <strong>{title}</strong>
+        {mode === 'image' && (
           <>
-            <button onClick={handlePrev} className="absolute left-2 cursor-pointer p-3 transition-colors hover:text-lime sm:left-6" title="Previous (←)">
-              <FiArrowLeft className="h-5 w-5" />
-            </button>
-            <button onClick={handleNext} className="absolute right-2 cursor-pointer p-3 transition-colors hover:text-lime sm:right-6" title="Next (→)">
-              <FiArrowRight className="h-5 w-5" />
+            {screens.length > 1 && (
+              <button type="button" aria-label="Gallery overview" onClick={() => setMode('grid')}><FiGrid /></button>
+            )}
+            <button type="button" aria-label={zoomed ? 'Zoom out' : 'Zoom in'} onClick={() => setZoomed(!zoomed)}>
+              {zoomed ? <FiZoomOut /> : <FiZoomIn />}
             </button>
           </>
         )}
+        <button ref={closeButton} type="button" aria-label="Close gallery" onClick={onClose}><FiX /></button>
       </div>
 
-      {/* Thumbnails */}
-      {images.length > 1 && (
-        <div
-          className="no-scrollbar mx-auto flex w-full max-w-5xl shrink-0 gap-1.5 overflow-x-auto px-4 py-4 sm:justify-center"
-          onClick={(e) => e.stopPropagation()}
-        >
-          {images.map((img, idx) => (
-            <button
-              key={idx}
-              onClick={() => setCurrentIndex(idx)}
-              aria-label={`Screen ${idx + 1}`}
-              className={`relative h-11 w-[64px] shrink-0 cursor-pointer overflow-hidden border-b-2 transition-opacity ${
-                idx === currentIndex ? 'border-lime opacity-100' : 'border-transparent opacity-40 hover:opacity-80'
-              }`}
-            >
-              <img src={img} alt="" className="h-full w-full object-cover object-top" />
+      {mode === 'grid' ? (
+        <div className={styles.index}>
+          {screens.map((item, index) => (
+            <button type="button" key={index} data-mobile={item.mobile} onClick={() => controls.onSelect(index)}>
+              <span><Image src={item.src} alt="" fill sizes="(max-width: 700px) 43vw, 320px" /></span>
+              <small>{String(index + 1).padStart(2, '0')} &nbsp; {item.label}</small>
             </button>
           ))}
         </div>
+      ) : (
+        <>
+          <div className={styles.viewer} data-zoom={zoomed} {...(!zoomed ? swipe : {})}>
+            <button type="button" aria-label={zoomed ? 'Fit screen' : 'Inspect image'}
+              onClick={() => setZoomed(!zoomed)} data-mobile={screen.mobile}>
+              <Image key={screen.src} src={screen.src} alt={`${title} — ${screen.label}`} width={1600} height={900}
+                unoptimized loading="eager" draggable={false} />
+            </button>
+          </div>
+          <GalleryControls {...controls} />
+        </>
       )}
-    </motion.div>
+    </dialog>
   );
-};
-
-export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({ isOpen, images, ...rest }) => (
-  <AnimatePresence>
-    {isOpen && images.length > 0 && <LightboxPanel key="lightbox" images={images} {...rest} />}
-  </AnimatePresence>
-);
+}

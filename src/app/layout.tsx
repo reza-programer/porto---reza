@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { Archivo, Geist, Geist_Mono } from 'next/font/google';
+import { Anton, Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
+import './portfolio.css';
 import { SessionProvider } from '@/components/providers/SessionProvider';
 
 const geist = Geist({
@@ -8,21 +9,19 @@ const geist = Geist({
   variable: '--font-geist',
 });
 
-// Display face for the public site: its width axis runs from 62 (condensed)
-// to 125 (extended), so headlines can be set to fill a line exactly.
-const archivo = Archivo({
-  subsets: ['latin'],
-  axes: ['wdth'],
-  style: ['normal', 'italic'],
-  variable: '--font-archivo',
-});
-
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-geist-mono',
 });
 
+const poster = Anton({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-poster',
+});
+
 export const metadata: Metadata = {
+  icons: { icon: '/images/ink.svg' },
   title: 'Mohamad Reza Nurpadilah — Fullstack Developer & QA',
   description:
     'Portfolio Mohamad Reza Nurpadilah, Junior Fullstack Developer & Manual QA dari Kuningan, Indonesia.',
@@ -30,8 +29,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${geist.variable} ${archivo.variable} ${geistMono.variable} scroll-smooth`}>
-      <body className="font-sans min-h-screen bg-paper text-ink antialiased">
+    <html lang="id" data-scroll-behavior="smooth" className={`${geist.variable} ${geistMono.variable} ${poster.variable} scroll-smooth`}>
+      <body className="font-sans min-h-screen bg-white text-ink antialiased">
         <SessionProvider>{children}</SessionProvider>
       </body>
     </html>

@@ -21,13 +21,19 @@ import {
   SiReact,
   SiSelenium,
   SiTailwindcss,
+  SiTelegram,
   SiTypescript,
   SiVuedotjs,
+  SiWhatsapp,
 } from 'react-icons/si';
-import { TbApi, TbBug, TbChartDots3, TbChecklist, TbCode, TbDatabase, TbServer2 } from 'react-icons/tb';
+import { TbApi, TbBug, TbChartDots3, TbChecklist, TbCode, TbDatabase, TbFileSpreadsheet, TbMail, TbServer2 } from 'react-icons/tb';
 
 // Keyed by lower-cased tech name.
 const ICONS: Record<string, IconType> = {
+  excel: TbFileSpreadsheet,
+  email: TbMail,
+  whatsapp: SiWhatsapp,
+  telegram: SiTelegram,
   'react native': SiReact,
   react: SiReact,
   'next.js': SiNextdotjs,

@@ -1,7 +1,7 @@
-import { getProfile, getProjects, getExperience, getCertificates } from '@/lib/data';
+import { getProfile, getPortfolioProjects, getExperience, getCertificates } from '@/lib/data';
 import { isLocked, lockedMetadata } from '@/lib/privacy';
 import { PrivacyGate } from '@/components/PrivacyGate';
-import { Navbar } from '@/components/layout/Navbar';
+import { PortfolioFrame } from '@/components/layout/PortfolioFrame';
 import { Footer } from '@/components/layout/Footer';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
@@ -19,15 +19,13 @@ export async function generateMetadata() {
 
 export default function Home() {
   const profile = getProfile();
-  const projects = getProjects();
+  const projects = getPortfolioProjects();
   const experiences = getExperience();
   const certificates = getCertificates();
 
   return (
     <PrivacyGate>
-      <div className="site flex min-h-screen flex-col">
-        <Navbar />
-
+      <PortfolioFrame>
         <main className="flex-1">
           <HeroSection profile={profile} />
           <ProjectsSection projects={projects} />
@@ -38,7 +36,7 @@ export default function Home() {
         </main>
 
         <Footer profile={profile} />
-      </div>
+      </PortfolioFrame>
     </PrivacyGate>
   );
 }

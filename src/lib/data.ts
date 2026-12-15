@@ -29,6 +29,13 @@ export function getProjects(): Project[] {
   return readJSON<Project[]>('projects.json');
 }
 
+// The homepage and project pager share a display order independent of the CV.
+export function getPortfolioProjects(): Project[] {
+  const projects = getProjects();
+  const rank = (project: Project) => project.portfolioOrder ?? Number.MAX_SAFE_INTEGER;
+  return projects.sort((a, b) => rank(a) - rank(b));
+}
+
 export function getProjectById(id: string): Project | undefined {
   const projects = getProjects();
   return projects.find((p) => p.id === id);

@@ -1,9 +1,11 @@
 export interface Project {
   id: string;
+  portfolioOrder?: number;
   title: string;
   description: string;
   longDescription?: string;
   image: string;
+  phonePreview?: [string, string, string];
   gallery?: string[];
   tags: string[];
   liveUrl?: string;

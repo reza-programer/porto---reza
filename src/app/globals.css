@@ -1,43 +1,41 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens — light editorial
-   Paper background, ink type, no colour accent: the palette is
-   monochrome. One typeface (Geist); hierarchy comes from size and weight.
+   Design tokens — Pure White Editorial (Swiss / Minimalist)
+   Pure #ffffff ground, #f6f6f6 neutral mats, #e5e5e5 1px hairlines,
+   #111111 ink. Hierarchy from typography, spacing, and alignment.
    ------------------------------------------------------------------ */
 @theme inline {
-  --color-paper: #fafaf9;
+  --color-paper: #ffffff;
   --color-surface: #ffffff;
-  --color-ink: #0a0a0a;
-  --color-ink-2: #3f3f3f;
-  --color-muted: #6b6b6b;
+  --color-subtle: #f7f7f7;
+  --color-ink: #111111;
+  --color-ink-2: #404040;
+  --color-muted: #737373;
   --color-faint: #a3a3a3;
-  --color-line: #e7e5e4;
-  --color-line-strong: #d4d2cf;
-  --color-accent: #0a0a0a;
+  --color-line: #e5e5e5;
+  --color-line-strong: #d4d4d4;
+  --color-accent: #111111;
   --color-accent-deep: #262626;
-  --color-accent-soft: #efeeec;
+  --color-accent-soft: #f5f5f5;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-
-  /* Public site: warm off-white, black, and one lime accent */
-  --color-sheet: #efede8;
-  --color-sheet-2: #e3e1db;
-  --color-lime: #d2f04b;
-
-  --font-display: var(--font-archivo), 'Arial Narrow', sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-sheet: #ffffff;
+  --color-sheet-2: #f6f6f6;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
-  background: var(--color-paper);
+  background: #ffffff;
   scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--color-paper);
+  background: #ffffff;
   color: var(--color-ink);
   overflow-x: hidden;
   font-feature-settings: "ss01", "cv11";
@@ -47,18 +45,17 @@ body {
 }
 
 ::selection {
-  background: var(--color-ink);
-  color: #fff;
+  background: #111111;
+  color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 1.5px solid #111111;
   outline-offset: 3px;
   border-radius: 2px;
 }
 
 @layer components {
-  /* Page container */
   .wrap {
     width: 100%;
     max-width: 1200px;
@@ -71,7 +68,7 @@ body {
     }
   }
 
-  /* ---- Type scale: the only text styles used across the site ---- */
+  /* ---- Shared type scale (also used by admin) ---- */
   .t-display {
     font-size: clamp(2.4rem, 5vw, 4.25rem);
     line-height: 1.04;
@@ -117,7 +114,6 @@ body {
     color: var(--color-muted);
   }
 
-  /* Small rounded tag (tech stack, skills) */
   .chip {
     display: inline-flex;
     align-items: center;
@@ -132,7 +128,6 @@ body {
     color: var(--color-ink-2);
   }
 
-  /* Buttons */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -148,7 +143,7 @@ body {
   }
   .btn-primary {
     background: var(--color-ink);
-    color: var(--color-paper);
+    color: #ffffff;
   }
   .btn-primary:hover {
     background: var(--color-ink-2);
@@ -166,11 +161,10 @@ body {
     color: var(--color-ink-2);
   }
   .btn-ghost:hover {
-    background: var(--color-paper);
+    background: var(--color-accent-soft);
     color: var(--color-ink);
   }
 
-  /* Square icon-only button (edit / delete / reorder) */
   .icon-btn {
     display: inline-flex;
     align-items: center;
@@ -183,7 +177,7 @@ body {
     cursor: pointer;
   }
   .icon-btn:hover {
-    background: var(--color-paper);
+    background: var(--color-accent-soft);
     color: var(--color-ink);
   }
   .icon-btn:disabled {
@@ -191,11 +185,10 @@ body {
     cursor: not-allowed;
   }
 
-  /* Boxed input for dense forms (admin) */
   .input {
     width: 100%;
     border: 1px solid var(--color-line-strong);
-    border-radius: 0.625rem;
+    border-radius: 0.5rem;
     background: var(--color-surface);
     padding: 0.625rem 0.875rem;
     font-size: 0.9375rem;
@@ -209,25 +202,23 @@ body {
   .input:focus {
     outline: none;
     border-color: var(--color-ink);
-    box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.06);
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.05);
   }
   textarea.input {
     resize: vertical;
   }
 
-  /* Underline that draws in from the left on hover */
   .link-draw {
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
-    transition: background-size 0.5s var(--ease-expo);
+    transition: background-size 0.45s var(--ease-expo);
   }
   .link-draw:hover {
     background-size: 100% 1px;
   }
 
-  /* Underlined form field */
   .field {
     width: 100%;
     background: transparent;
@@ -248,185 +239,117 @@ body {
   }
 }
 
-/* Admin panel: its pages use Tailwind's default blue/slate utilities.
-   Remapping those palettes onto neutrals keeps them monochrome like the
-   rest of the site without touching every admin page. */
 .admin-theme {
-  --color-blue-50: #f3f3f2;
-  --color-blue-100: #e7e5e4;
-  --color-blue-200: #d4d2cf;
+  --color-blue-50: #f5f5f5;
+  --color-blue-100: #e5e5e5;
+  --color-blue-200: #d4d4d4;
   --color-blue-300: #a3a3a3;
-  --color-blue-400: #6b6b6b;
+  --color-blue-400: #737373;
   --color-blue-500: #262626;
-  --color-blue-600: #0a0a0a;
-  --color-blue-700: #3f3f3f;
+  --color-blue-600: #111111;
+  --color-blue-700: #404040;
   --color-blue-800: #262626;
-  --color-blue-900: #0a0a0a;
-  --color-slate-50: #fafaf9;
-  --color-slate-100: #f3f3f2;
-  --color-slate-200: #e7e5e4;
-  --color-slate-300: #d4d2cf;
+  --color-blue-900: #111111;
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f5f5f5;
+  --color-slate-200: #e5e5e5;
+  --color-slate-300: #d4d4d4;
   --color-slate-400: #a3a3a3;
-  --color-slate-500: #6b6b6b;
+  --color-slate-500: #737373;
   --color-slate-600: #525252;
-  --color-slate-700: #3f3f3f;
+  --color-slate-700: #404040;
   --color-slate-800: #262626;
-  --color-slate-900: #0a0a0a;
-  --color-slate-950: #050505;
+  --color-slate-900: #171717;
+  --color-slate-950: #111111;
 }
 
-
 /* ------------------------------------------------------------------
-   Public site — clean editorial: warm off-white, black type, one lime
-   accent, hairline rules. Headlines in wide heavy Archivo, labels in
-   tracked uppercase Geist.
+   Public site — Pure White Architectural Editorial
    ------------------------------------------------------------------ */
 .site {
-  background: var(--color-sheet);
+  background: #ffffff;
   color: var(--color-ink);
 }
 .site :focus-visible {
   outline-color: var(--color-ink);
 }
 .site ::selection {
-  background: var(--color-lime);
-  color: var(--color-ink);
+  background: var(--color-ink);
+  color: #ffffff;
 }
-/* A wider page than the admin's */
 .site .wrap {
-  max-width: 1840px;
-  padding-inline: clamp(1.25rem, 3.6vw, 3.5rem);
+  max-width: 1220px;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
-/* The site's building blocks sit in the components layer, so a utility
-   on the element (leading-*, text-*, normal-case) still wins. */
 @layer components {
-  /* Headline type: heavy, wide Archivo */
   .display {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-variation-settings: 'wdth' 112;
-    text-transform: uppercase;
-    line-height: 0.86;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    line-height: 1.08;
     letter-spacing: -0.035em;
   }
-  .wdth-75 {
-    font-variation-settings: 'wdth' 75;
-  }
-  .wdth-100 {
-    font-variation-settings: 'wdth' 100;
-  }
-  .wdth-112 {
-    font-variation-settings: 'wdth' 112;
-  }
-  .wdth-125 {
-    font-variation-settings: 'wdth' 125;
-  }
 
-  /* Section number, "01 /": light italic */
   .numeral {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 300;
-    font-variation-settings: 'wdth' 100;
-    letter-spacing: -0.02em;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Small tracked caps */
   .label {
     font-size: 0.72rem;
     line-height: 1.4;
     font-weight: 500;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
+
   .mono {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
-    line-height: 1.35;
-    letter-spacing: 0.04em;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
   }
 
-  /* Buttons: a square black block, and an outline version */
+  /* Crisp rectangular/pill architectural buttons */
   .btn-ink,
   .btn-outline-ink {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
-    height: 3rem;
-    padding: 0 1.6rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    gap: 0.5rem;
+    height: 2.625rem;
+    padding: 0 1.25rem;
+    border-radius: 0.375rem;
+    font-size: 0.84rem;
+    font-weight: 500;
     white-space: nowrap;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
     cursor: pointer;
   }
   .btn-ink {
-    background: var(--color-ink);
-    color: var(--color-sheet);
+    background: #111111;
+    color: #ffffff;
   }
   .btn-ink:hover {
-    background: var(--color-lime);
-    color: var(--color-ink);
+    background: #2b2b2b;
   }
   .btn-ink:disabled {
     opacity: 0.4;
     cursor: not-allowed;
-    background: var(--color-ink);
-    color: var(--color-sheet);
   }
   .btn-outline-ink {
-    border: 1px solid currentColor;
+    border: 1px solid #d4d4d4;
+    background: #ffffff;
+    color: #111111;
   }
   .btn-outline-ink:hover {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: var(--color-sheet);
-  }
-
-  /* Round lime arrow on cards */
-  .arrow-dot {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 9999px;
-    background: var(--color-lime);
-    color: var(--color-ink);
-    transition: transform 0.4s var(--ease-expo);
-  }
-  .group:hover .arrow-dot {
-    transform: rotate(45deg);
-  }
-
-  /* Field written on a rule */
-  .rule-field {
-    width: 100%;
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid currentColor;
-    border-radius: 0;
-    padding: 0.75rem 0;
-    font-size: 1rem;
-    color: inherit;
-    outline: none;
-  }
-  .rule-field::placeholder {
-    color: currentColor;
-    opacity: 0.4;
-  }
-  .rule-field:focus {
-    border-bottom-color: var(--color-lime);
+    border-color: #111111;
+    background: #fafafa;
   }
 }
-.site .rule-field:focus-visible {
-  outline: none;
-}
 
-/* Slow spin for the circular "scroll down" badge */
 @keyframes spin-slow {
   to {
     transform: rotate(360deg);
@@ -436,7 +359,6 @@ body {
   animation: spin-slow 18s linear infinite;
 }
 
-/* Fade in after a short wait, so a load that finishes quickly never flashes */
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -450,9 +372,11 @@ body {
   .spin-slow {
     animation: none;
   }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-/* Hide scrollbar while keeping scroll */
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -460,15 +384,9 @@ body {
   display: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 @media print {
   html,
   body {
-    background: #fff;
+    background: #ffffff;
   }
 }

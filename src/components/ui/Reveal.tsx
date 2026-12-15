@@ -1,28 +1,41 @@
 'use client';
 
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 interface RevealProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   delay?: number;
   y?: number;
+  wipe?: boolean;
 }
 
-/** Fades and lifts its children in once they scroll into view. */
-export const Reveal: React.FC<RevealProps> = ({ children, className, delay = 0, y = 28 }) => {
-  const reduce = useReducedMotion();
+/** Content remains readable during server rendering and when motion is disabled. */
+export function Reveal({ children, className, delay = 0, y = 28, wipe = false }: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !('IntersectionObserver' in window)) return;
+    let animation: Animation | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      animation = element.animate([
+        {
+          transform: `translateY(${y}px)`,
+          opacity: 0,
+          clipPath: wipe ? 'inset(0 0 90% 0)' : 'none',
+        },
+        { transform: 'translateY(0)', opacity: 1, clipPath: wipe ? 'inset(0)' : 'none' },
+      ], { duration: wipe ? 800 : 620, delay: delay * 1000, fill: 'backwards', easing: 'cubic-bezier(.17,.85,.25,1)' });
+    });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      animation?.cancel();
+    };
+  }, [delay, y, wipe]);
 
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: reduce ? 0 : y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-};
+  return <div ref={ref} className={className}>{children}</div>;
+}

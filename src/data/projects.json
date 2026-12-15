@@ -1,6 +1,7 @@
 [
   {
     "id": "mw1h1ij6ywywyq93rp",
+    "portfolioOrder": 1,
     "title": "Distro - E-Commerce",
     "description": "KEZOT — Aplikasi belanja fashion distro untuk Android dan iOS, lengkap dengan REST API dan panel admin. Pembeli menjelajah katalog, memilih varian ukuran dan warna, membayar dengan QRIS atau virtual account, lalu memantau pesanannya sampai diterima.\n",
     "longDescription": "KEZOT merupakan aplikasi e-commerce fashion distro dengan identitas monokrom yang terdiri dari aplikasi mobile (Expo React Native), REST API Laravel, dan panel admin Filament. Pembeli dapat menjelajah katalog dengan kategori, filter, dan pencarian, memilih varian produk, menyimpan wishlist, mengelola keranjang, memilih alamat hingga tingkat kecamatan, lalu checkout dengan ongkir langsung dari RajaOngkir dan pembayaran QRIS atau virtual account melalui Komerce.\n\nSeluruh perhitungan transaksi dilakukan di server: harga, stok, voucher, dan ongkir dihitung ulang saat checkout, stok dikunci agar tidak terjual dua kali, pesanan ganda dicegah dengan idempotency key, dan status pembayaran hanya berubah dari penyedia pembayaran melalui webhook bertanda tangan HMAC. Panel admin menyediakan dasbor penjualan, manajemen pesanan dan pengiriman, katalog dan stok per SKU, voucher, laporan penjualan dengan ekspor CSV, serta hak akses per peran dan audit log. Proyek ini dilengkapi 137 tes otomatis untuk backend dan mobile.\n",
@@ -119,6 +120,60 @@
     "githubUrl": "",
     "featured": true,
     "createdAt": "2024-01-10"
+  },
+  {
+    "id": "ocean-space-scm",
+    "portfolioOrder": 3,
+    "title": "Ocean Space — SCM Customer",
+    "description": "Portal Ocean Space Group untuk mengelola invoice dan klaim dealer. Tim bisa melihat progres tiap wilayah, mengecek kelengkapan dokumen, dan mengetahui klaim mana yang masih menunggu persetujuan.",
+    "longDescription": "Tim dapat mengimpor draf invoice dari Excel atau memasukkannya secara manual. Setelah invoice terbit, sistem mencocokkan data program dengan dokumen yang diajukan melalui formulir web.\n\nRiwayat persetujuan memperlihatkan tahapan yang sudah dilalui setiap klaim. Tim juga bisa memeriksa status pengiriman invoice lewat email dan menjadwalkan pengingat WhatsApp untuk dokumen yang belum diunggah.\n\nCuplikan layar menggunakan data contoh untuk menjaga kerahasiaan pelanggan dan transaksi.",
+    "image": "/images/projects/ocean-space/scm-dashboard.webp",
+    "phonePreview": [
+      "/images/projects/ocean-space/preview-programs.webp",
+      "/images/projects/ocean-space/preview-dashboard.webp",
+      "/images/projects/ocean-space/preview-approval.webp"
+    ],
+    "gallery": [
+      "/images/projects/ocean-space/scm-drafts.webp",
+      "/images/projects/ocean-space/scm-forms.webp",
+      "/images/projects/ocean-space/scm-programs.webp",
+      "/images/projects/ocean-space/scm-approval.webp",
+      "/images/projects/ocean-space/scm-email.webp",
+      "/images/projects/ocean-space/scm-schedule.webp"
+    ],
+    "tags": ["Excel", "Email", "WhatsApp"],
+    "liveUrl": "https://scm-customer.oceanspace.co.id/",
+    "githubUrl": "",
+    "featured": true,
+    "createdAt": "2026-12-15"
+  },
+  {
+    "id": "wms",
+    "portfolioOrder": 2,
+    "title": "Ocean Space — WMS",
+    "description": "Warehouse Management System (WMS) untuk tim gudang dan logistik Ocean Space. Dari satu dasbor, tim bisa memantau surat jalan harian, melihat pengiriman yang belum memiliki resi, dan mengecek tarif ekspedisi.",
+    "longDescription": "Tim gudang mengunggah laporan penjualan lalu memeriksa status pemrosesan, jumlah baris, dan total surat jalan. Di tabel pengiriman, tim bisa memilih kolom yang diperlukan untuk menelusuri pesanan dari depo asal hingga dealer tujuan.\n\nUntuk membandingkan ongkos kirim, tim dapat memilih beberapa kota asal dan tujuan sekaligus, lalu memasukkan berat, jumlah paket, dan nilai barang. Tarif kontrak tiap ekspedisi bisa diperbarui satu per satu atau diimpor dari spreadsheet.\n\nCuplikan layar menggunakan data contoh untuk menjaga kerahasiaan mitra dan tarif kontrak.",
+    "image": "/images/projects/wms/mobile-01-dashboard.webp",
+    "phonePreview": [
+      "/images/projects/wms/mobile-03-profile.webp",
+      "/images/projects/wms/mobile-01-dashboard.webp",
+      "/images/projects/wms/mobile-02-menu.webp"
+    ],
+    "gallery": [
+      "/images/projects/wms/mobile-02-menu.webp",
+      "/images/projects/wms/mobile-03-profile.webp",
+      "/images/projects/wms/wms-dashboard.webp",
+      "/images/projects/wms/wms-sales.webp",
+      "/images/projects/wms/wms-shipping.webp",
+      "/images/projects/wms/wms-contracts.webp",
+      "/images/projects/wms/wms-rates.webp",
+      "/images/projects/wms/wms-carriers.webp"
+    ],
+    "tags": ["Excel", "Spreadsheets", "Telegram"],
+    "liveUrl": "https://wms.oceanspace.co.id/",
+    "githubUrl": "",
+    "featured": true,
+    "createdAt": "2026-12-15"
   },
   {
     "id": "msnuo961z3pvff3swxe",
