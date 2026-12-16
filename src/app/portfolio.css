@@ -166,7 +166,7 @@
 }
 .role {
   margin-block: clamp(15px, 1.55cqw, 23px) clamp(24px, 2.6cqw, 36px);
-  font-size: clamp(1.25rem, 2.85cqw, 2.4rem);
+  font-size: clamp(1rem, 2.38cqw, 2.05rem);
   font-weight: 660;
   line-height: 1.12;
   letter-spacing: -.05em;
@@ -538,7 +538,6 @@
   .hero-copy { text-align: center; }
   .availability { justify-content: center; font-size: .685rem; }
   .role { font-size: clamp(1.16rem, 5.6cqw, 1.7rem); margin-block: 10px 20px; }
-  .role span { display: inline; }
   .hero-actions { gap: 24px; justify-content: center; font-size: .91rem; }
   .hero-actions .action { height: 45px; gap: .8em; padding-inline: 1.25em; }
   .hero-note {
@@ -573,7 +572,6 @@
   .nav-actions { gap: 0; }
   .hero-note { gap: 7px; }
   .location { font-size: .625rem; padding-right: 9px; }
-  .role span { display: block; }
   .filters button { padding-inline: 10px; }
   .filters small { display: none; }
 }

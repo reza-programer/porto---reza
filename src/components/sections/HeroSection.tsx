@@ -49,7 +49,7 @@ function Sticker() {
 
 export function HeroSection({ profile }: { profile: Profile }) {
   const { github, linkedin } = profile.socialLinks;
-  const [developer, qa] = profile.title.replace(/^Junior /, '').split(' & ');
+  const [developer, qa] = profile.title.split(' & ');
   const reduced = useSyncExternalStore(watchMotionPreference, () => window.matchMedia(motionPreference).matches, () => false);
   const x = useSpring(0, { stiffness: 125, damping: 19 });
   const y = useSpring(0, { stiffness: 125, damping: 19 });

@@ -22,7 +22,7 @@ const poster = Anton({
 
 export const metadata: Metadata = {
   icons: { icon: '/images/ink.svg' },
-  title: 'Mohamad Reza Nurpadilah — Fullstack Developer & QA',
+  title: 'Mohamad Reza Nurpadilah — Junior Fullstack Developer & Manual QA',
   description:
     'Portfolio Mohamad Reza Nurpadilah, Junior Fullstack Developer & Manual QA dari Kuningan, Indonesia.',
 };

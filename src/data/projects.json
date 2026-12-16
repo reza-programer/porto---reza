@@ -51,6 +51,11 @@
     "description": "Sistem Booking Hotel — Aplikasi berbasis web yang dirancang untuk memudahkan pengguna dalam mencari hotel, melihat informasi kamar, mengecek ketersediaan, dan melakukan pemesanan secara online melalui antarmuka yang responsif dan mudah digunakan.\n",
     "longDescription": "Sistem Booking Hotel merupakan aplikasi berbasis web yang dikembangkan untuk mempermudah proses pencarian dan pemesanan kamar hotel secara online. Pengguna dapat melihat daftar hotel, mencari kamar berdasarkan kebutuhan, melihat detail kamar, mengecek ketersediaan, menentukan tanggal menginap, serta melakukan proses pemesanan.\n\nSistem ini juga dilengkapi dengan fitur autentikasi pengguna, pengelolaan data hotel dan kamar, manajemen pemesanan, riwayat booking, serta dashboard admin untuk mengelola data hotel, kamar, pengguna, dan reservasi. Aplikasi dirancang dengan tampilan yang responsif dan berfokus pada kemudahan penggunaan serta pengelolaan data yang terstruktur.\n",
     "image": "/uploads/1786351717546-mr3jy1.png",
+    "phonePreview": [
+      "/images/projects/darma-mizuki/preview-dashboard.webp",
+      "/images/projects/darma-mizuki/preview-rooms.webp",
+      "/images/projects/darma-mizuki/preview-booking.webp"
+    ],
     "gallery": [
       "/uploads/1786351397246-mhlshq.png",
       "/uploads/1786351680753-q7ycg9.png",
@@ -80,6 +85,11 @@
     "description": "SPARTA — Sistem Penjualan Alat Laboratorium\nAplikasi e-commerce berbasis web menggunakan Laravel yang dirancang untuk memudahkan pengguna dalam mencari, memilih, dan melakukan pembelian berbagai alat serta kebutuhan laboratorium secara online.\n",
     "longDescription": "SPARTA merupakan aplikasi e-commerce berbasis web yang dikembangkan menggunakan Laravel untuk mendukung proses penjualan berbagai alat dan kebutuhan laboratorium secara online. Aplikasi ini menyediakan katalog produk yang memungkinkan pengguna melihat informasi produk, kategori, harga, stok, serta melakukan proses pembelian.",
     "image": "/uploads/1786360888915-wynpub.png",
+    "phonePreview": [
+      "/images/projects/sparta/preview-laboratorium.webp",
+      "/images/projects/sparta/preview-catalogue.webp",
+      "/images/projects/sparta/preview-services.webp"
+    ],
     "gallery": [
       "/uploads/1786360852074-0d62yb.png",
       "/uploads/1786360865027-qxatqc.png",
@@ -103,6 +113,11 @@
     "description": "Aplikasi Back Office — Sistem internal berbasis web yang dikembangkan untuk mendukung pengelolaan data, pengguna, hak akses, serta kebutuhan operasional di lingkungan Badan Standardisasi Nasional (BSN).",
     "longDescription": "Aplikasi Back Office merupakan sistem internal berbasis web yang dikembangkan untuk membantu proses pengelolaan dan administrasi data di lingkungan Badan Standardisasi Nasional (BSN). Sistem ini digunakan untuk mengelola berbagai kebutuhan operasional secara terpusat dengan menerapkan pengaturan role dan hak akses pengguna.",
     "image": "/uploads/1786361145332-n718zb.png",
+    "phonePreview": [
+      "/images/projects/back-office/preview-login.webp",
+      "/images/projects/back-office/preview-offices.webp",
+      "/images/projects/back-office/preview-dashboard.webp"
+    ],
     "gallery": [
       "/uploads/1786361128341-amssmb.png",
       "/uploads/1786361145345-ppgbkq.png",
@@ -181,6 +196,11 @@
     "description": "Aplikasi e-commerce yang dilengkapi dengan penerapan Algoritma Apriori untuk menganalisis pola pembelian pelanggan dan menghasilkan rekomendasi produk berdasarkan hubungan antarproduk yang sering dibeli secara bersamaan.",
     "longDescription": "Mengembangkan aplikasi e-commerce dengan fitur pengelolaan produk, kategori, keranjang belanja, transaksi, dan riwayat pembelian. Sistem menerapkan Algoritma Apriori untuk menganalisis data transaksi dan menemukan pola kombinasi produk yang sering dibeli secara bersamaan.",
     "image": "/uploads/1786403691479-qpd3nx.png",
+    "phonePreview": [
+      "/images/projects/apriori/preview-analysis.webp",
+      "/images/projects/apriori/preview-products.webp",
+      "/images/projects/apriori/preview-checkout.webp"
+    ],
     "tags": [
       "Codeigniter",
       "MysQL",
@@ -208,6 +228,11 @@
     "description": "Melakukan User Acceptance Testing (UAT) pada aplikasi SPARTA, mencakup penyusunan test case, pengujian fitur, identifikasi bug, dokumentasi hasil testing, serta retesting setelah perbaikan untuk memastikan sistem sesuai dengan requirement pengguna.",
     "longDescription": "Melakukan User Acceptance Testing (UAT) pada aplikasi SPARTA dengan menyusun dan menjalankan test case berdasarkan kebutuhan sistem, mengidentifikasi serta mendokumentasikan bug atau error yang ditemukan, berkoordinasi dengan developer dalam proses perbaikan, melakukan retesting terhadap fitur yang telah diperbaiki, serta memastikan seluruh fungsi aplikasi berjalan sesuai requirement dan kebutuhan pengguna.",
     "image": "/uploads/1786414442249-dyjcgo.png",
+    "phonePreview": [
+      "/images/projects/uat-sparta/preview-calibration.webp",
+      "/images/projects/uat-sparta/preview-scenarios.webp",
+      "/images/projects/uat-sparta/preview-evidence.webp"
+    ],
     "tags": [
       "Manual Testing",
       "Spreedsheets",
@@ -233,6 +258,11 @@
     "description": "Melakukan Manual Testing pada aplikasi Booking Hotel untuk memastikan seluruh fitur berjalan sesuai kebutuhan, meliputi proses login, pencarian hotel, pemilihan kamar, booking, pembayaran, pembatalan, serta validasi data",
     "longDescription": "Melakukan Manual Testing pada aplikasi Booking Hotel untuk memastikan seluruh fitur dan alur bisnis berjalan sesuai requirement. Pengujian dilakukan mulai dari proses registrasi dan login, pencarian hotel, filter hotel, pemilihan kamar, pengisian data tamu, proses booking, perhitungan harga, pembayaran, booking history, hingga pembatalan reservasi.\n\nDalam proses testing, membuat dan menjalankan Test Scenario dan Test Case yang mencakup positive testing, negative testing, functional testing, validation testing, responsive testing, security testing, dan end-to-end testing. Melakukan pencatatan Actual Result, Expected Result, Status, Priority, dan Severity untuk setiap test case.",
     "image": "/uploads/1786604284235-ny4nng.png",
+    "phonePreview": [
+      "/images/projects/qa-hotel/preview-booking.webp",
+      "/images/projects/qa-hotel/preview-scenarios.webp",
+      "/images/projects/qa-hotel/preview-priority.webp"
+    ],
     "tags": [
       "Manual Testing",
       "Spreedsheets",
