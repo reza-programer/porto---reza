@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useSyncExternalStore, type PointerEvent } from 'react';
+import { useSyncExternalStore, type PointerEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useSpring, useTransform } from 'framer-motion';
-import { FiArrowDownRight, FiArrowUpRight, FiMail, FiMapPin } from 'react-icons/fi';
+import { FiArrowDownRight, FiFileText, FiMail, FiMapPin } from 'react-icons/fi';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import type { Profile } from '@/types';
 
@@ -23,27 +23,6 @@ function Lettering({ word, delay = 0 }: { word: string; delay?: number }) {
         <span key={i} style={{ animationDelay: `${delay + i * 52}ms` }}>{letter}</span>
       ))}
     </span>
-  );
-}
-
-function Sticker() {
-  const [hits, setHits] = useState(0);
-  const wink = hits % 2 !== 0;
-  return (
-    <button type="button" className="smile" onClick={() => setHits(n => n + 1)}
-      aria-label="Make the sticker wink" aria-pressed={wink}>
-      <svg key={hits} viewBox="0 0 120 120" aria-hidden>
-        <circle cx="60" cy="60" r="57" fill="#ffe338" stroke="#fffefa" strokeWidth="6" />
-        <circle cx="60" cy="60" r="51" fill="none" stroke="#151410" strokeWidth="4" />
-        <ellipse className="eye" cx="44" cy="47" rx="6" ry="14" />
-        {wink ? <path d="m67 42 15 6-15 6" stroke="black" strokeWidth="6" fill="none" strokeLinecap="round" />
-          : <ellipse className="eye" cx="75" cy="47" rx="6" ry="14" />}
-        <path d="M28 69Q60 116 92 69M24 72l8-6m55 0 9 6" fill="none" stroke="black" strokeWidth="5" strokeLinecap="round" />
-      </svg>
-      {hits > 0 && <span className="confetti" key={'pop' + hits} aria-hidden>
-        {Array.from({ length: 12 }, (_, i) => <i key={i} style={{ rotate: `${i * 30}deg` }} />)}
-      </span>}
-    </button>
   );
 }
 
@@ -80,7 +59,7 @@ export function HeroSection({ profile }: { profile: Profile }) {
           <p className="role">{developer}{qa && <span> &amp; {qa}</span>}</p>
           <div className="hero-actions">
             <a className="action primary" href="#projects">View projects <FiArrowDownRight /></a>
-            {profile.resumeUrl && <Link className="resume-link" href={profile.resumeUrl}>View CV <FiArrowUpRight /></Link>}
+            {profile.resumeUrl && <Link className="action resume-link" href={profile.resumeUrl}><FiFileText aria-hidden /> View CV</Link>}
           </div>
         </div>
 
@@ -96,7 +75,6 @@ export function HeroSection({ profile }: { profile: Profile }) {
           <svg className="ink-rays" aria-hidden viewBox="0 0 100 100" fill="currentColor">
             <path d="M94 66 75 13Q73 5 84 3Q92 4 92 13L99 65ZM74 77 20 37Q14 31 21 24Q27 19 33 26L78 73ZM63 96 8 90Q0 88 3 79Q5 73 14 76L64 92Z" />
           </svg>
-          <Sticker />
         </div>
 
         <div className="hero-note">

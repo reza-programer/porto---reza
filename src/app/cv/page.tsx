@@ -1,10 +1,16 @@
-import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { getProfile, getExperience, getCertificates, getProjects } from '@/lib/data';
-import { formatTags, formatTitle } from '@/lib/project-meta';
+import { cookies } from 'next/headers';
+import { FiArrowLeft, FiArrowUpRight, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
+import { getProfile, getExperience, getCertificates, getPortfolioProjects } from '@/lib/data';
+import { formatTitle, getProjectMeta } from '@/lib/project-meta';
+import { Burst } from '@/components/ui/Burst';
 import { PrintButton } from '@/components/ui/PrintButton';
 import { PrivacyGate } from '@/components/PrivacyGate';
 import { isLocked, lockedMetadata } from '@/lib/privacy';
+import { highlights } from './summary';
+import styles from './cv.module.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,149 +18,110 @@ export async function generateMetadata() {
   if (await isLocked()) return lockedMetadata;
   return {
     title: 'Curriculum Vitae — Mohamad Reza Nurpadilah',
-    description: 'Online Resume & Curriculum Vitae of Mohamad Reza Nurpadilah',
+    description: 'Junior Fullstack Developer & Manual QA — Mohamad Reza Nurpadilah',
   };
 }
 
-function Heading({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="col-span-12 text-[0.74rem] font-medium uppercase tracking-[0.08em] text-neutral-400 md:col-span-3 print:col-span-3">
-      {children}
-    </h2>
-  );
-}
-
-/** Pure-white editorial A4 resume sheet. */
-export default function CVPage() {
+export default async function CVPage() {
   const profile = getProfile();
-  const experiences = getExperience();
-  const certificates = getCertificates();
-  const projects = getProjects();
-
-  const contacts = [
-    profile.email,
-    profile.phone,
-    profile.location,
-    profile.socialLinks?.github?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
-  ].filter(Boolean) as string[];
+  const { github, linkedin } = profile.socialLinks;
+  const [first, middle, ...last] = profile.name.split(' ');
+  const night = (await cookies()).get('portfolio-theme')?.value === 'night';
+  const projects = getPortfolioProjects();
+  const qa = projects.find(project => getProjectMeta(project).kind === 'qa');
+  const featured = projects.filter(project => getProjectMeta(project).kind === 'dev').slice(0, 3);
+  if (qa) featured.push(qa);
 
   return (
     <PrivacyGate>
-      <div className="site min-h-screen bg-white px-4 py-8 sm:px-6 sm:py-12 print:p-0">
-        <div className="mx-auto mb-8 flex max-w-4xl items-center justify-between print:hidden">
-          <Link
-            href="/"
-            className="group inline-flex items-center gap-2 text-[0.84rem] text-neutral-500 transition-colors hover:text-neutral-950"
-          >
-            <span aria-hidden className="transition-transform duration-300 group-hover:-translate-x-1">
-              ←
-            </span>
-            Portfolio
-          </Link>
+      <main lang="id" className={`site portfolio ${night ? 'night' : ''} ${styles.cv}`}>
+        <nav className={styles.toolbar} aria-label="Navigasi CV">
+          <Link href="/"><FiArrowLeft aria-hidden /> Portofolio</Link>
           <PrintButton />
-        </div>
-
-        <article className="mx-auto max-w-4xl border border-neutral-200 bg-white p-7 sm:p-12 print:max-w-none print:border-0 print:p-0">
-          <header className="border-b border-neutral-900 pb-8">
-            <div className="flex items-center justify-between text-[0.74rem] uppercase tracking-[0.1em] text-neutral-400">
-              <span>Curriculum Vitae</span>
-              <span className="numeral">{new Date().getFullYear()}</span>
+        </nav>
+        <article className={styles.sheet}>
+          <header className={styles.header}>
+            <div>
+              <p className={styles.eyebrow}><Burst /> Curriculum Vitae</p>
+              <h1>{first} <span>{middle}</span> <br />{last.join(' ')}</h1>
+              <p className={styles.role}>{profile.title}</p>
             </div>
-
-            <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between print:flex-row print:items-end">
-              <div className="flex items-end gap-5">
-                <img
-                  src={profile.avatar || '/images/profile.png'}
-                  alt={profile.name}
-                  className="aspect-[4/5] w-20 shrink-0 rounded-md border border-neutral-200 object-cover object-[50%_14%]"
-                />
-                <div>
-                  <h1 className="text-[clamp(1.65rem,3.4vw,2.35rem)] font-medium leading-[1.1] tracking-[-0.03em] text-neutral-950">
-                    {profile.name}
-                  </h1>
-                  <p className="mt-1.5 text-[0.86rem] text-neutral-500">{profile.title}</p>
-                </div>
-              </div>
-              <ul className="space-y-0.5 text-[0.82rem] text-neutral-600 sm:text-right print:text-right">
-                {contacts.map((c) => (
-                  <li key={c} className="truncate">
-                    {c}
-                  </li>
-                ))}
-              </ul>
+            <div className={styles.photo}>
+              <Image src="/images/reza-print.png" alt="" width={1254} height={1254} sizes="(max-width: 900px) 29vw, 250px" preload />
             </div>
           </header>
 
-          <p className="border-b border-neutral-200 py-6 text-[0.95rem] leading-[1.7] text-neutral-600">{profile.bio}</p>
+          <div className={styles.contacts}>
+            <a href={`mailto:${profile.email}`}><FiMail aria-hidden />{profile.email}</a>
+            {profile.phone && <a href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}><FiPhone aria-hidden />{profile.phone}</a>}
+            <span><FiMapPin aria-hidden />{profile.location}</span>
+            {github && <a href={github} target="_blank" rel="noopener noreferrer"><FaGithub aria-hidden />{github.split('/').filter(Boolean).pop()}</a>}
+            {linkedin && <a href={linkedin} target="_blank" rel="noopener noreferrer"><FaLinkedinIn aria-hidden />LinkedIn</a>}
+          </div>
+          <p className={styles.intro}>
+            Saya mengembangkan aplikasi web dengan Laravel, Vue.js, dan MySQL untuk kebutuhan gudang,
+            keuangan, dan rekrutmen. Saya juga menguji alur pengguna dan API, mendokumentasikan bug,
+            serta memeriksa hasil perbaikan.
+          </p>
 
-          <section className="grid grid-cols-12 gap-x-6 gap-y-4 border-b border-neutral-200 py-8">
-            <Heading>Experience</Heading>
-            <div className="col-span-12 space-y-6 md:col-span-9 print:col-span-9">
-              {experiences.map((exp) => (
-                <div key={exp.id} className="break-inside-avoid">
-                  <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-                    <h3 className="text-[1.02rem] font-medium leading-tight text-neutral-950">{exp.title}</h3>
-                    <span className="numeral text-[0.78rem] text-neutral-400">{exp.period}</span>
+          <div className={styles.columns}>
+            <section>
+              <h2>Pengalaman kerja</h2>
+              {getExperience().map(exp => (
+                <div className={styles.job} key={exp.id}>
+                  <div className={styles.line}>
+                    <h3>{exp.title}</h3>
+                    <span>{exp.period.replace('Present', 'Sekarang').replace(' - ', ' – ')}</span>
                   </div>
-                  <div className="mt-0.5 text-[0.84rem] text-neutral-700">
-                    {exp.company}
-                    {exp.location ? ` · ${exp.location}` : ''}
-                  </div>
-                  <p className="mt-2 text-[0.86rem] leading-relaxed text-neutral-500">{exp.description}</p>
-                  {exp.skills?.length > 0 && (
-                    <p className="mono mt-2 text-[0.72rem] text-neutral-400">{formatTags(exp.skills).join(' · ')}</p>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="grid grid-cols-12 gap-x-6 gap-y-4 border-b border-neutral-200 py-8">
-            <Heading>Key projects</Heading>
-            <div className="col-span-12 grid gap-x-6 gap-y-5 sm:grid-cols-2 md:col-span-9 print:col-span-9 print:grid-cols-2">
-              {projects.slice(0, 4).map((p) => (
-                <div key={p.id} className="break-inside-avoid">
-                  <h3 className="text-[0.96rem] font-medium leading-tight text-neutral-950">{p.title.trim()}</h3>
-                  <p className="mt-1 line-clamp-2 text-[0.84rem] leading-relaxed text-neutral-500">
-                    {p.description.replace(/\s+/g, ' ').trim()}
-                  </p>
-                  <p className="mono mt-1.5 text-[0.72rem] text-neutral-400">{formatTags(p.tags).join(' · ')}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="grid grid-cols-12 gap-x-6 gap-y-4 border-b border-neutral-200 py-8">
-            <Heading>Skills &amp; tools</Heading>
-            <div className="col-span-12 grid gap-6 sm:grid-cols-3 md:col-span-9 print:col-span-9 print:grid-cols-3">
-              {profile.skills?.map((cat) => (
-                <div key={cat.category}>
-                  <h3 className="text-[0.84rem] font-medium text-neutral-950">{cat.category}</h3>
-                  <ul className="mt-2 space-y-1 text-[0.84rem] text-neutral-500">
-                    {cat.skills.map((s) => (
-                      <li key={s.name}>{s.name}</li>
-                    ))}
+                  <p>{exp.company}{exp.location && <span> · {exp.location}</span>}</p>
+                  <ul>
+                    {(highlights[exp.id] ?? [exp.description]).map(point => <li key={point}>{point}</li>)}
                   </ul>
                 </div>
               ))}
+            </section>
+            <div className={styles.details}>
+              <section>
+                <h2>Pendidikan</h2>
+                <h3>S1 Sistem Informasi</h3>
+                <p>Universitas Kuningan</p>
+                <span>Sep 2021 – Jun 2025</span>
+              </section>
+              <section>
+                <h2>Keahlian</h2>
+                {profile.skills.map(group => (
+                  <div key={group.category}>
+                    <h3>{group.category.replace(/ Management| & Frameworks| Tools/g, '')}</h3>
+                    <p>{group.skills.map(skill => skill.name.split(' (')[0]).join(' · ')}</p>
+                  </div>
+                ))}
+              </section>
+              <section>
+                <h2>Sertifikasi</h2>
+                <ul>
+                  {getCertificates().map(cert => (
+                    <li key={cert.id}>
+                      <h3>{formatTitle(cert.title)}</h3>
+                      <span>{cert.issuer} · {cert.date}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+          </div>
+          <section className={styles.projects}>
+            <h2>Proyek pilihan</h2>
+            <div>
+              {featured.map(project => (
+                <Link key={project.id} href={`/projects/${project.id}`}>
+                  <span>{getProjectMeta(project).category} <FiArrowUpRight aria-hidden /></span>
+                  <h3>{project.title.replace('Ocean Space — ', '').replace('User Acceptance Testing (UAT)', 'UAT')}</h3>
+                </Link>
+              ))}
             </div>
           </section>
-
-          <section className="grid grid-cols-12 gap-x-6 gap-y-4 pt-8">
-            <Heading>Certifications</Heading>
-            <ul className="col-span-12 grid gap-x-6 gap-y-3.5 sm:grid-cols-2 md:col-span-9 print:col-span-9 print:grid-cols-2">
-              {certificates.map((cert) => (
-                <li key={cert.id} className="break-inside-avoid">
-                  <div className="text-[0.86rem] font-medium text-neutral-950">{formatTitle(cert.title)}</div>
-                  <div className="mt-0.5 text-[0.76rem] text-neutral-400">
-                    {cert.issuer} · <span className="numeral">{cert.date}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
         </article>
-      </div>
+      </main>
     </PrivacyGate>
   );
 }

@@ -1,0 +1,60 @@
+.activity {
+  display: grid;
+  grid-template-columns: minmax(218px, 23%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  margin-top: clamp(32px, 4vw, 56px);
+  padding: clamp(22px, 2.8vw, 38px);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel) url('/images/paper.svg');
+  scroll-margin-top: 1rem;
+}
+.stats a, .caption, .scale { display: flex; align-items: center; }
+.stats a { gap: 8px; width: fit-content; font-size: .9rem; font-weight: 600; }
+.stats a svg:first-child { font-size: 1.25rem; }
+.stats a svg:last-child { color: var(--accent); transition: translate .25s; }
+.stats a:hover svg:last-child { translate: 3px -3px; }
+.stats h3 { font-size: 1.12rem; font-weight: 620; letter-spacing: -.03em; }
+.stats strong {
+  display: block;
+  margin: 18px 0 8px;
+  font: 400 clamp(3.4rem, 5.5vw, 5rem)/1 var(--font-poster), sans-serif;
+  color: var(--accent);
+}
+.stats p, .chart { color: var(--copy); font: 450 .72rem/1.5 var(--font-geist-mono), monospace; }
+.stats p { margin-top: 5px; }
+.scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+.calendar { display: grid; min-width: 695px; gap: 3px; padding: 3px; }
+.calendar span { margin-bottom: 3px; }
+.calendar button {
+  width: 100%;
+  padding: 0;
+  aspect-ratio: 1;
+  cursor: crosshair;
+  border-radius: 20%;
+  transition: transform .15s ease-out;
+}
+.activity [data-level="0"] { background: color-mix(in srgb, var(--ink) 9%, var(--panel)); }
+.activity [data-level="1"] { background: color-mix(in srgb, var(--accent) 31%, var(--panel)); }
+.activity [data-level="2"] { background: color-mix(in srgb, var(--accent) 63%, var(--panel)); }
+.activity [data-level="3"] { background: var(--accent); }
+.activity [data-level="4"] { background: color-mix(in srgb, var(--accent) 58%, var(--ink)); }
+.calendar button:is(:hover, :focus-visible) { transform: scale(1.17); outline: 1px solid var(--ink); outline-offset: 0; }
+.caption { justify-content: space-between; gap: 6px; flex-wrap: wrap; margin: 10px 3px 0; }
+.scale { gap: 3px; }
+.scale i { width: 10px; height: 10px; border-radius: 2px; }
+.scale i:first-child { margin-left: 4px; }
+.scale i:last-child { margin-right: 4px; }
+@media (max-width: 1100px) {
+  .activity { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .stats h3 { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .stats strong { margin: 0; font-size: 2.6rem; }
+  .stats a { float: right; margin-top: 23px; }
+}
+@media (max-width: 600px) {
+  .activity { padding: 18px; }
+  .stats a { float: none; margin: 0; }
+  .chart, .stats p { font-size: .68rem; }
+  .calendar { min-width: 890px; }
+}

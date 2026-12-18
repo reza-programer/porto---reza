@@ -1,11 +1,11 @@
 'use client';
 
-import React from 'react';
+import { FiPrinter } from 'react-icons/fi';
 
-export const PrintButton: React.FC = () => {
+export function PrintButton() {
   return (
-    <button onClick={() => window.print()} className="btn-ink">
-      Print / PDF ↓
+    <button type="button" onClick={() => window.print()} className="action">
+      <FiPrinter aria-hidden /> Cetak / Simpan PDF
     </button>
   );
-};
+}

@@ -1,10 +1,17 @@
-import React from 'react';
+import React, { Suspense } from 'react';
+import { getCalendar } from '@/lib/github';
+import snapshot from '@/data/github.json';
+import { GitHubActivity } from './GitHubActivity';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Reveal } from '@/components/ui/Reveal';
 import { techIcon } from '@/lib/tech-icons';
 import type { Profile } from '@/types';
 
 const ALSO = ['React', 'Next.js', 'TypeScript', 'React Native', 'Tailwind CSS', 'Docker', 'Git'];
+
+async function LiveActivity() {
+  return <GitHubActivity calendar={await getCalendar()} />;
+}
 
 /** "Postman (API Testing)" → "Postman" */
 const plainName = (name: string) => name.replace(/\s*\(.*\)\s*$/, '');
@@ -65,6 +72,9 @@ export const SkillsSection: React.FC<{ profile: Profile }> = ({ profile }) => {
             ))}
           </div>
         </div>
+        <Suspense fallback={<GitHubActivity calendar={snapshot} />}>
+          <LiveActivity />
+        </Suspense>
       </div>
     </section>
   );
